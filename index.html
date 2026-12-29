@@ -1,0 +1,64 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="logo.png"><title>AMINUL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:linear-gradient(170deg,#1b1145,#5a1650 60%,#2a0d3a) fixed;min-height:100vh}
+main{max-width:460px;margin:auto;padding:20px 14px 110px}header{text-align:center}header .lg{width:160px}h1{margin:6px 0 14px}
+.card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#ffffff1c;border:1px solid #ffffff30;border-radius:18px;padding:14px;margin:10px 0;color:#fff;font:inherit}
+.ic{font-size:28px;width:60px;height:60px;flex:none;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;background:#120b2e}
+.card b{display:block;font-size:17px}.card small{opacity:.8}
+section{display:none}section.on{display:block}
+select,button.go,input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:0;font:inherit}
+.go{background:linear-gradient(90deg,#ff2d75,#ffb020);color:#120b2e;font-weight:700}
+.back{background:none;border:0;color:#22e3ff;font:inherit;padding:8px 0}
+canvas{width:100%;background:#0d0822;border-radius:12px}img{max-width:100%;border-radius:12px}
+.row{display:flex;gap:8px}.out{background:#0006;padding:12px;border-radius:12px;line-height:1.6;margin-top:8px}
+#bub{position:fixed;right:12px;bottom:18px;background:#120b2eee;border:2px solid #22e3ff;border-radius:18px;padding:6px 10px;text-align:center;touch-action:none;font-size:13px}#bub .lg{width:56px;display:block;margin:auto}
+#bub img{pointer-events:none}</style></head><body><main>
+<section id="home" class="on"><header><img class="lg" src="logo.png" alt="AMINUL"><h1>AMINUL</h1></header>
+<button class="card" style="--c:#35e07a" onclick="openS('auto')"><span class="ic">⚙️</span><span><b>Auto Signal</b><small>প্র্যাকটিস: নিজে অনুমান করে যাচাই করুন</small></span></button>
+<button class="card" style="--c:#22a7ff" onclick="openS('shot')"><span class="ic">🔍</span><span><b>Screenshot Analysis</b><small>চার্টের আগের মুভমেন্ট দেখুন</small></span></button>
+<button class="card" style="--c:#b45cff" onclick="openS('fut')"><span class="ic">📈</span><span><b>Future Signal</b><small>১০০ ট্রেড পরে ব্যালেন্স কী হতে পারে</small></span></button>
+<button class="card" style="--c:#ff4fd8" onclick="openS('course')"><span class="ic">📖</span><span><b>Trading Course</b><small>ক্যান্ডেল ও ঝুঁকি</small></span></button></section>
+
+<section id="auto"><button class="back" onclick="openS('home')">‹ ফিরে যান</button><h2>Auto Signal (প্র্যাকটিস)</h2>
+<p>এটা কাল্পনিক চার্ট, আসল মার্কেট নয়।</p>
+<div class="row"><select id="type" onchange="pairs()"><option>Live</option><option>OTC</option></select><select id="pair"></select></div>
+<select><option>5s</option><option>10s</option><option>30s</option><option selected>1 min</option><option>5 min</option></select>
+<canvas id="cv" width="420" height="200"></canvas>
+<div class="row"><button class="go" onclick="guess(1)">▲ UP</button><button class="go" onclick="guess(0)">▼ DOWN</button></div><div class="out" id="score">অনুমান করুন</div></section>
+
+<section id="shot"><button class="back" onclick="openS('home')">‹ ফিরে যান</button><h2>Screenshot Analysis</h2>
+<input type="file" accept="image/*" id="file"><img id="pv" alt=""><button class="go" onclick="analyze()">Analyze</button><div class="out" id="res">চার্টের স্ক্রিনশট দিন</div></section>
+
+<section id="fut"><button class="back" onclick="openS('home')">‹ ফিরে যান</button><h2>Future Signal (ঝুঁকির হিসাব)</h2>
+<label>ব্যালেন্স ($)<input id="bal" type="number" value="100"></label><label>প্রতি ট্রেড ($)<input id="stake" type="number" value="5"></label><label>পেআউট (%)<input id="pay" type="number" value="85"></label><label>জেতার হার (%)<input id="wr" type="number" value="50"></label>
+<button class="go" onclick="future()">হিসাব করুন</button><div class="out" id="fr"></div></section>
+
+<section id="course"><button class="back" onclick="openS('home')">‹ ফিরে যান</button><h2>Trading Course</h2>
+<div class="out"><b>ক্যান্ডেল</b><br>সবুজ মানে দাম খোলার চেয়ে উপরে বন্ধ হয়েছে, লাল মানে নিচে। লম্বা সুতা (wick) মানে দাম ওদিকে গিয়ে ফিরে এসেছে।</div>
+<div class="out"><b>ব্রেক-ইভেন</b><br>৮৫% পেআউটে লোকসান এড়াতেই প্রায় ৫৪.১% ট্রেড জিততে হয়।</div>
+<div class="out"><b>ঝুঁকি</b><br>ছোট সময়ের ওঠানামা প্রায় অনিশ্চিত। কোনো অ্যাপ নিশ্চিত সিগন্যাল দিতে পারে না। হারানো টাকা তুলতে ট্রেডের অঙ্ক বাড়াবেন না।</div></section>
+</main><div id="bub"><img class="lg" src="logo.png" alt="AMINUL"><div id="clk"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+function openS(i){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==i));scrollTo(0,0)}
+function pairs(){const l=['EUR/USD','GBP/USD','USD/JPY','AUD/CAD','NZD/CAD','USD/BDT','USD/INR'];$('pair').innerHTML=l.map(p=>'<option>'+p+($('type').value=='OTC'?' (OTC)':'')).join('')}
+let c=[],p=100,win=0,n=0;
+function add(){const o=p;p+=(Math.random()-.5)*8;c.push([o,p]);if(c.length>30)c.shift()}
+function draw(){const x=$('cv').getContext('2d');x.clearRect(0,0,420,200);const a=c.flat(),lo=Math.min(...a),hi=Math.max(...a),y=v=>190-(v-lo)/(hi-lo||1)*180;c.forEach(([o,q],i)=>{x.fillStyle=q>=o?'#21e27a':'#ff4d5e';x.fillRect(i*14+2,y(Math.max(o,q)),10,Math.max(2,Math.abs(y(o)-y(q))))})}
+function guess(up){add();draw();const ok=(c.at(-1)[1]>=c.at(-1)[0])==!!up;n++;if(ok)win++;$('score').textContent=(ok?'ঠিক হয়েছে':'ভুল হয়েছে')+' | '+n+' বারে '+win+' বার ঠিক ('+Math.round(win/n*100)+'%)'}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)$('pv').src=URL.createObjectURL(f)};
+function analyze(){const im=$('pv');if(!im.naturalWidth){$('res').textContent='আগে ছবি দিন';return}
+const k=document.createElement('canvas');k.width=300;k.height=Math.round(300*im.naturalHeight/im.naturalWidth);const x=k.getContext('2d');x.drawImage(im,0,0,k.width,k.height);
+const h=Math.round(k.height*.65),d=x.getImageData(0,0,300,h).data;let g=0,r=0,cols=[];
+for(let i=0;i<d.length;i+=4){const[R,G,B]=[d[i],d[i+1],d[i+2]],gr=G>130&&R<110&&B<170,rd=R>170&&G<110&&B<130;if(!gr&&!rd)continue;gr?g++:r++;const col=(i/4)%300,row=Math.floor(i/1200);(cols[col]=cols[col]||[]).push(row)}
+const pts=cols.filter(Boolean).map(a=>a.reduce((s,v)=>s+v,0)/a.length);
+if(pts.length<20){$('res').textContent='ক্যান্ডেল পরিষ্কার বোঝা যাচ্ছে না। শুধু চার্টের অংশ দিন।';return}
+const t=pts.slice(-Math.ceil(pts.length*.3)),m=Math.max(3,Math.floor(t.length/3)),av=a=>a.reduce((s,v)=>s+v,0)/a.length,df=av(t.slice(0,m))-av(t.slice(-m)),th=h*.02;
+$('res').innerHTML='আগের দিক (আনুমানিক): <b>'+(df>th?'উপরে':df<-th?'নিচে':'পাশাপাশি')+'</b><br>সবুজ অংশ '+Math.round(g/(g+r)*100)+'%, লাল অংশ '+Math.round(r/(g+r)*100)+'%<br><small>এটা অতীতের বর্ণনা, পরের ক্যান্ডেলের পূর্বাভাস নয়।</small>'}
+function future(){const[b,s,py,w]=['bal','stake','pay','wr'].map(i=>+$(i).value);if(!(b>0&&s>0&&py>0&&w>=0&&w<=100)){$('fr').textContent='সঠিক সংখ্যা দিন';return}
+let broke=0,sum=0;for(let j=0;j<2000;j++){let v=b;for(let i=0;i<100&&v>=s;i++)v+=Math.random()*100<w?s*py/100:-s;if(v<s)broke++;sum+=v}
+$('fr').innerHTML='১০০ ট্রেড পরে গড় ব্যালেন্স: <b>$'+(sum/2000).toFixed(0)+'</b><br>টাকা প্রায় শেষ হওয়ার সম্ভাবনা: <b>'+(broke/20).toFixed(0)+'%</b><br>ব্রেক-ইভেনের জন্য জিততে হবে: '+(10000/(100+py)).toFixed(1)+'%'}
+const b=$('bub');b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);const r=b.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;b.onpointermove=m=>{b.style.left=Math.max(0,Math.min(innerWidth-r.width,m.clientX-dx))+'px';b.style.top=Math.max(0,Math.min(innerHeight-r.height,m.clientY-dy))+'px';b.style.right=b.style.bottom='auto'};b.onpointerup=()=>b.onpointermove=null};
+setInterval(()=>$('clk').textContent=new Date().toLocaleTimeString('en-GB'),500);
+pairs();for(let i=0;i<30;i++)add();draw();
+</script></body></html>
